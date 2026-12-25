@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Test - Kayakanatha Co-Op</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #0284c7, #0f766e);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    h2 { margin: 0 0 8px; color: #0f172a; }
+    #status {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 14px;
+      word-break: break-word;
+    }
+    .ok { background: #ecfdf5 !important; color: #065f46 !important; border: 1px solid #a7f3d0; }
+    .err { background: #fef2f2 !important; color: #991b1b !important; border: 1px solid #fecaca; }
+    button {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kayakanatha API Test</h2>
+    <p style="font-size:12px;color:#64748b;margin:0;">Zero /u/1/ • credentials: 'omit'</p>
+    <div id="status">ಟೆಸ್ಟ್ ಮಾಡಲು ಬಟನ್ ಒತ್ತಿ...</div>
+    <button id="btn" onclick="runTest()">API ಚೆಕ್ ಮಾಡಿ</button>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxyjD7Y3hcJQ_uotx6lxw6hUl6x5ljGPe5TCFciX7BvpZsY-o9HiH-KCuq7NnCSHxY0/exec';
+
+    async function runTest() {
+      const box = document.getElementById('status');
+      const btn = document.getElementById('btn');
+      btn.disabled = true;
+      box.className = '';
+      box.textContent = 'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...';
+
+      const t0 = Date.now();
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fn: 'apiHealthCheck', args: [] })
+        });
+        const data = await res.json();
+        const ms = Date.now() - t0;
+        if (data && data.success) {
+          box.className = 'ok';
+          box.innerHTML =
+            '<b>✅ ಯಶಸ್ವಿಯಾಗಿ ಕನೆಕ್ಟ್ ಆಗಿದೆ!</b><br><br>' +
+            'App: ' + data.app + '<br>' +
+            'Version: ' + data.version + '<br>' +
+            'Time: ' + data.time + '<br>' +
+            'Speed: <b>' + ms + ' ms</b>';
+        } else {
+          box.className = 'err';
+          box.textContent = '❌ Server Error: ' + JSON.stringify(data);
+        }
+      } catch (e) {
+        box.className = 'err';
+        box.textContent = '❌ Error: ' + (e && e.message ? e.message : e);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
