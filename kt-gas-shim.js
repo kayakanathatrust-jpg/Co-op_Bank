@@ -1,59 +1,58 @@
-/**
- * Kayakanatha Trust - Co-Op Bank Andolana
- * GitHub Pages API Bridge (replaces google.script.run with Zero-/u/1/ fetch)
- */
-(function() {
-  'use strict';
+/* =========================================================================
+   kt-gas-shim.js — Zero /u/1/ Polyfill for google.script.run (GitHub Pages)
+   ========================================================================= */
+(function () {
+  window.KT_API_URL = window.KT_API_URL ||
+    'https://script.google.com/macros/s/AKfycbxyjD7Y3hcJQ_uotx6lxw6hUl6x5ljGPe5TCFciX7BvpZsY-o9HiH-KCuq7NnCSHxY0/exec';
 
-  const KT_API_URL = 'https://script.google.com/macros/s/AKfycbxyjD7Y3hcJQ_uotx6lxw6hUl6x5ljGPe5TCFciX7BvpZsY-o9HiH-KCuq7NnCSHxY0/exec';
-  window.KT_API_URL = KT_API_URL;
-  window.KT_DEFAULT_APP_ID = new URLSearchParams(window.location.search).get('app') || '';
-
-  function callApi(fnName, args, onOk, onErr) {
-    fetch(KT_API_URL, {
-      method: 'POST',
-      credentials: 'omit',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ fn: fnName, args: args })
-    })
-      .then(function(r) { return r.text(); })
-      .then(function(txt) {
-        let data;
-        try { data = JSON.parse(txt); }
-        catch (e) { throw new Error('Invalid server response.'); }
-        if (typeof onOk === 'function') onOk(data);
-      })
-      .catch(function(err) {
-        if (typeof onErr === 'function') onErr(err);
-        else console.error('KT API Error [' + fnName + ']:', err);
-      });
-  }
-
-  function makeRunner(onOk, onErr) {
+  function makeRunner(state) {
     return new Proxy({}, {
-      get: function(_target, prop) {
+      get: function (_target, prop) {
         if (prop === 'withSuccessHandler') {
-          return function(fn) { return makeRunner(fn, onErr); };
+          return function (fn) {
+            return makeRunner({ ok: fn, fail: state.fail, obj: state.obj });
+          };
         }
         if (prop === 'withFailureHandler') {
-          return function(fn) { return makeRunner(onOk, fn); };
+          return function (fn) {
+            return makeRunner({ ok: state.ok, fail: fn, obj: state.obj });
+          };
         }
         if (prop === 'withUserObject') {
-          return function() { return makeRunner(onOk, onErr); };
+          return function (obj) {
+            return makeRunner({ ok: state.ok, fail: state.fail, obj: obj });
+          };
         }
-        return function() {
+        if (typeof prop !== 'string') return undefined;
+
+        return function () {
+          // IMPORTANT: convert `arguments` to a real Array before JSON.stringify
           var args = Array.prototype.slice.call(arguments);
-          callApi(String(prop), args, onOk, onErr);
+          fetch(window.KT_API_URL, {
+            method: 'POST',
+            credentials: 'omit',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ fn: prop, args: args })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res && res.ok) {
+                if (typeof state.ok === 'function') state.ok(res.data, state.obj);
+              } else {
+                var errMsg = (res && res.error) ? res.error : 'Server error';
+                if (typeof state.fail === 'function') state.fail(new Error(errMsg), state.obj);
+              }
+            })
+            .catch(function (err) {
+              if (typeof state.fail === 'function') state.fail(err, state.obj);
+            });
         };
       }
     });
   }
 
-  // Only install shim when running outside Google Apps Script iframe
-  if (!window.google || !window.google.script || !window.google.script.run) {
-    window.google = window.google || {};
-    window.google.script = window.google.script || {};
-    window.google.script.run = makeRunner(null, null);
-  }
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = makeRunner({ ok: null, fail: null, obj: undefined });
 })();
