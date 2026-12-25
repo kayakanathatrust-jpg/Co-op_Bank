@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Kayakanatha Trust - Co-Op Bank Andolana</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="VIBRANT">
+
+  <script>
+    window.KT_DEFAULT_APP_ID = new URLSearchParams(window.location.search).get('appId') || '';
+  </script>
+
+  <!-- =========================================================================
+       SECTION 7.1: BOOT LOADER & 3-STEP MASKED LOGIN SHELL (MULTI-SOCIETY)
+       ========================================================================= -->
+
+  <!-- BOOT LOADER -->
+  <div id="view-loading" class="login-shell no-print">
+    <div class="login-card">
+      <div class="card-body-pad text-center py-4">
+        <div class="spinner-border" role="status"></div>
+        <h3 class="step-heading" data-i18n="loadingSession">ಲಾಗಿನ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...</h3>
+        <p class="step-helper mb-0" data-i18n="pleaseWait">ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-STEP MASKED LOGIN -->
+  <div id="view-login" class="login-shell no-print d-none">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-top-row">
+          <div class="min-w-0">
+            <h1 class="brand-title" data-i18n="brandTitle">ಕಾಯಕನಾಥ ಟ್ರಸ್ಟ್</h1>
+            <p class="brand-subtitle" data-i18n="brandSub">ಸಹಕಾರಿ ಬ್ಯಾಂಕ್ ಆಂದೋಲನ</p>
+          </div>
+          <button type="button" id="btn-lang-login" class="lang-toggle-btn" title="Switch Language">EN</button>
+        </div>
+      </div>
+
+      <div class="step-tracker">
+        <div id="pill-step-1" class="step-pill active">
+          <span class="step-circle">1</span>
+          <span data-i18n="stepMob">ಮೊಬೈಲ್</span>
+        </div>
+        <div id="pill-step-2" class="step-pill">
+          <span class="step-circle">2</span>
+          <span data-i18n="stepEmail">ಇಮೇಲ್</span>
+        </div>
+        <div id="pill-step-3" class="step-pill">
+          <span class="step-circle">3</span>
+          <span data-i18n="stepPin">PIN</span>
+        </div>
+      </div>
+
+      <div class="card-body-pad">
+        <div id="login-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+        <!-- Step 1: App ID + Mobile -->
+        <div id="login-step-1">
+          <h2 class="step-heading" data-i18n="s1Title">ಸೊಸೈಟಿ &amp; ಮೊಬೈಲ್ ಪರಿಶೀಲನೆ</h2>
+          <p class="step-helper" data-i18n="s1Help">ನಿಮ್ಮ Society App ID ಮತ್ತು ನೋಂದಾಯಿತ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.</p>
+          <form id="form-step-1" autocomplete="off">
+            <div class="form-group">
+              <label for="inp-app-id" class="form-label-lg" data-i18n="lblAppId">Society App ID</label>
+              <input type="text" id="inp-app-id" class="input-touch" data-i18n-ph="phAppId" placeholder="10001" maxlength="16" style="text-transform:uppercase;font-weight:700;letter-spacing:.5px;">
+            </div>
+            <div class="form-group">
+              <label for="inp-mobile" class="form-label-lg" data-i18n="lblMobile">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+              <div class="input-group-prefix">
+                <span class="prefix-box">+91</span>
+                <input type="tel" id="inp-mobile" class="input-touch input-lg-touch" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" required>
+              </div>
+            </div>
+            <button type="submit" id="btn-s1" class="btn-kt-primary" data-i18n="btnContinue">ಮುಂದುವರೆಯಿರಿ</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Masked Email Verification -->
+        <div id="login-step-2" class="d-none">
+          <h2 class="step-heading" data-i18n="s2Title">ಇಮೇಲ್ ಪರಿಶೀಲನೆ</h2>
+          <div class="identity-box">
+            <div id="s2-name" class="identity-name">-</div>
+            <span id="s2-role" class="role-badge">-</span>
+            <div class="masked-line">
+              <span data-i18n="lblMaskedMob">ಮೊಬೈಲ್:</span> <span id="s2-masked-mobile" class="masked-val">-</span><br>
+              <span data-i18n="lblMaskedEmail">ಇಮೇಲ್:</span> <span id="s2-masked-email" class="masked-val">-</span>
+            </div>
+          </div>
+          <form id="form-step-2" autocomplete="off">
+            <div class="form-group">
+              <label for="inp-email" class="form-label-lg" data-i18n="lblEmail">ಪೂರ್ಣ ಇಮೇಲ್ ID ನಮೂದಿಸಿ</label>
+              <input type="email" id="inp-email" class="input-touch input-lg-touch" placeholder="name@example.com" required>
+            </div>
+            <button type="submit" id="btn-s2" class="btn-kt-primary" data-i18n="btnVerifyEmail">ಇಮೇಲ್ ದೃಢೀಕರಿಸಿ</button>
+            <button type="button" id="btn-back-s1" class="btn-kt-back" data-i18n="btnBack">ಹಿಂದೆ</button>
+          </form>
+        </div>
+
+        <!-- Step 3: Set PIN / Verify PIN -->
+        <div id="login-step-3" class="d-none">
+          <h2 id="s3-title" class="step-heading" data-i18n="s3lTitle">PIN ಲಾಗಿನ್</h2>
+          <p id="s3-help" class="step-helper" data-i18n="s3lHelp">ಲಾಗಿನ್ ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮ್ಮ 4–6 ಅಂಕಿಯ PIN ನಮೂದಿಸಿ.</p>
+          <div class="identity-box">
+            <div id="s3-name" class="identity-name">-</div>
+            <span id="s3-role" class="role-badge">-</span>
+          </div>
+          <form id="form-step-3" autocomplete="off">
+            <div class="form-group">
+              <label for="inp-pin" id="lbl-pin-main" class="form-label-lg" data-i18n="lblPin">ರಹಸ್ಯ PIN</label>
+              <div class="pin-input-wrap">
+                <input type="password" id="inp-pin" class="input-touch input-lg-touch pin-input" inputmode="numeric" minlength="4" maxlength="6" placeholder="••••" required>
+                <button type="button" id="btn-toggle-pin" class="eye-toggle" aria-label="Toggle PIN">👁</button>
+              </div>
+            </div>
+            <div id="wrap-confirm-pin" class="form-group d-none">
+              <label for="inp-pin-confirm" class="form-label-lg" data-i18n="lblConfirmPin">PIN ಮರು-ನಮೂದಿಸಿ</label>
+              <input type="password" id="inp-pin-confirm" class="input-touch input-lg-touch pin-input" inputmode="numeric" minlength="4" maxlength="6" placeholder="••••">
+            </div>
+            <button type="submit" id="btn-s3" class="btn-kt-success" data-i18n="btnLogin">ಲಾಗಿನ್ ಆಗಿ</button>
+            <button type="button" id="btn-back-s2" class="btn-kt-back" data-i18n="btnBack">ಹಿಂದೆ</button>
+          </form>
+        </div>
+
+        <!-- Step Setup: First-Login BYO-Drive & Sheet Wizard -->
+        <div id="login-step-setup" class="d-none">
+          <h2 class="step-heading">Drive &amp; Sheet ಸೆಟಪ್ (ಒಂದು ಬಾರಿ ಮಾತ್ರ)</h2>
+          <p class="step-helper">ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಡೇಟಾ 100% ನಿಮ್ಮದೇ Gmail Drive ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ.</p>
+          <div class="identity-box">
+            <div id="setup-bank-name" class="identity-name">-</div>
+            <span id="setup-app-id" class="role-badge">App ID: -</span>
+            <div class="masked-line" style="margin-top:8px;font-size:12px;line-height:1.5;">
+              1. ನಿಮ್ಮ Gmail ನಲ್ಲಿ <b>1 ಖಾಲಿ Google Sheet</b> &amp; <b>1 Drive Folder</b> ರಚಿಸಿ.<br>
+              2. ಎರಡನ್ನೂ ಈ Email ಗೆ <b>Editor</b> ಆಗಿ Share ಮಾಡಿ:<br>
+              <div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap;">
+                <code id="setup-trust-email" style="background:#e7f1ff;color:#084298;padding:4px 8px;border-radius:6px;font-weight:700;font-size:12px;">kayakanathatrust@gmail.com</code>
+                <button type="button" id="btn-copy-trust-email" class="btn-outline-kt" style="width:auto;padding:4px 10px;font-size:11px;margin:0;">Copy</button>
+              </div>
+              3. ಎರಡರ ಲಿಂಕ್‌ಗಳನ್ನು ಕೆಳಗೆ Paste ಮಾಡಿ Setup ಪೂರ್ಣಗೊಳಿಸಿ.
+            </div>
+          </div>
+          <form id="form-drive-setup" autocomplete="off">
+            <div class="form-group">
+              <label for="inp-setup-sheet" class="form-label-lg">Google Sheet ಲಿಂಕ್ (ಅಥವಾ ID) *</label>
+              <input type="text" id="inp-setup-sheet" class="input-touch" placeholder="https://docs.google.com/spreadsheets/d/..." required>
+            </div>
+            <div class="form-group">
+              <label for="inp-setup-folder" class="form-label-lg">Google Drive Folder ಲಿಂಕ್ (ಅಥವಾ ID) *</label>
+              <input type="text" id="inp-setup-folder" class="input-touch" placeholder="https://drive.google.com/drive/folders/..." required>
+            </div>
+            <button type="submit" id="btn-drive-setup" class="btn-kt-success">Link &amp; Setup My Bank</button>
+            <button type="button" id="btn-back-setup" class="btn-kt-back" data-i18n="btnBack">ಹಿಂದೆ</button>
+          </form>
+        </div>
+
+        <button type="button" class="btn-outline-kt mt-3" data-i18n="btnRegisterSociety" onclick="window.ktOpenBankRegModal && window.ktOpenBankRegModal()">
+          + ಹೊಸ Co-Op Bank / Society ನೋಂದಣಿ
+        </button>
+      </div>
+    </div>
+    <p class="footer-note" data-i18n="loginFooter">ಸುರಕ್ಷಿತ Multi-Society ಲಾಗಿನ್ | 6-ಗಂಟೆಗಳ ಸೆಷನ್</p>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 7.2: FULL-SCREEN APP SHELL, NAVIGATION & HOME DASHBOARD
+       ========================================================================= -->
+  <div id="view-app" class="app-shell no-print d-none">
+
+    <!-- Compact Sticky Top Bar -->
+    <header class="top-bar">
+      <div class="hdr-brand-wrap">
+        <button type="button" id="btn-mobile-menu" class="hdr-menu-btn" aria-label="Menu">☰</button>
+        <div class="min-w-0">
+          <div id="hdr-bank-name" class="hdr-title">Kayakanatha Trust</div>
+          <div id="hdr-user-meta" class="hdr-meta">-</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-lang-app" class="top-btn" title="Switch Language">EN</button>
+        <button type="button" id="btn-logout" class="top-btn top-btn-logout" data-i18n="btnLogout">ಔಟ್</button>
+      </div>
+    </header>
+
+    <div class="workspace-layout">
+      <div id="sidebar-backdrop" class="sidebar-backdrop d-none"></div>
+
+      <!-- Desktop Sidebar / Mobile Drawer -->
+      <nav id="spa-nav" class="spa-nav" aria-label="Main Navigation">
+        <button type="button" class="spa-nav-btn active" data-tab="home">
+          <span class="nav-ico">🏠</span>
+          <span data-i18n="navHome">ಹೋಮ್</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="pigmy">
+          <span class="nav-ico">💰</span>
+          <span data-i18n="navPigmy">ಪಿಗ್ಮಿ</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="cashier" id="nav-btn-cashier">
+          <span class="nav-ico">🏦</span>
+          <span data-i18n="navCashier">ಕ್ಯಾಷಿಯರ್</span>
+          <span id="nav-badge-cashier" class="nav-badge d-none">0</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="staff" id="nav-btn-staff">
+          <span class="nav-ico">👥</span>
+          <span data-i18n="navStaff">ಸಿಬ್ಬಂದಿ</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="members">
+          <span class="nav-ico">🧑‍🤝‍🧑</span>
+          <span data-i18n="navMembers">ಸದಸ್ಯರು</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="loans">
+          <span class="nav-ico">📄</span>
+          <span data-i18n="navLoans">ಸಾಲಗಳು</span>
+          <span id="nav-badge-loans" class="nav-badge d-none">0</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="reports">
+          <span class="nav-ico">📊</span>
+          <span data-i18n="navReports">ವರದಿಗಳು</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="banking" id="nav-btn-banking">
+          <span class="nav-ico">🏧</span>
+          <span data-i18n="navBanking">Banking</span>
+        </button>
+        <button type="button" class="spa-nav-btn" data-tab="settings" id="nav-btn-settings">
+          <span class="nav-ico">⚙️</span>
+          <span data-i18n="navSettings">ಸೆಟ್ಟಿಂಗ್ಸ್</span>
+        </button>
+      </nav>
+
+      <!-- Main Workspace Area -->
+      <main id="main-content" class="main-area">
+        <div class="content-pad">
+          <div id="global-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+          <!-- TAB 1: HOME LIVE DASHBOARD -->
+          <section id="tab-home" class="stack-col">
+            <div class="page-title-bar">
+              <div class="min-w-0">
+                <h2 id="hm-welcome" class="page-title" data-i18n="homeWelcome">ಸ್ವಾಗತ</h2>
+                <p id="hm-scope-text" class="page-subtitle">-</p>
+              </div>
+              <div class="flex-row" style="gap:6px;">
+                <button type="button" id="hm-btn-privacy" class="icon-refresh-btn" title="Hide / Show Balances">👁</button>
+                <button type="button" id="hm-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+              </div>
+            </div>
+
+            <div id="hm-kpi-grid" class="kpi-grid grid-kpi-home"></div>
+
+            <!-- Compact Performance Stats & Cash vs UPI Ratio -->
+            <div id="hm-perf-card" class="kt-card perf-card d-none">
+              <div class="perf-head">
+                <span class="perf-title" data-i18n="hmPerfTitle">Today Performance</span>
+                <span id="hm-perf-ratio-lbl" class="perf-ratio-lbl">Cash 0% • UPI 0%</span>
+              </div>
+              <div class="ratio-track">
+                <div id="hm-perf-cash-bar" class="ratio-fill-cash" style="width:0%"></div>
+                <div id="hm-perf-upi-bar" class="ratio-fill-upi" style="width:0%"></div>
+              </div>
+              <div class="stats-grid-3 mt-2">
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="hmPerfCount">Receipts</div>
+                  <div id="hm-perf-count" class="stat-mini-val">0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="hmPerfAvg">Avg. Ticket</div>
+                  <div id="hm-perf-avg" class="stat-mini-val">₹0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="hmPerfYest">Yesterday</div>
+                  <div id="hm-perf-yest" class="stat-mini-val">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Agent Personal Live Limit Card -->
+            <div id="hm-my-limit-card" class="kt-card d-none">
+              <div class="section-title">
+                <span data-i18n="homeMyLimitTitle">ನನ್ನ ಪಿಗ್ಮಿ ಸಂಗ್ರಹಣೆ ಮಿತಿ</span>
+                <span id="hm-lim-badge" class="badge-tier">100%</span>
+              </div>
+              <div class="limit-hero-row">
+                <div>
+                  <div class="remaining-label" data-i18n="remainingLabel">ಉಳಿದ ಸಂಗ್ರಹಣೆ ಮಿತಿ</div>
+                  <div id="hm-lim-remaining" class="remaining-amount">₹0.00</div>
+                </div>
+                <span id="hm-lim-status" class="role-badge badge-status-ok">-</span>
+              </div>
+              <div class="progress-track">
+                <div id="hm-lim-fill" class="progress-fill"></div>
+              </div>
+              <div class="stats-grid-3">
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="statDeposit">ಭದ್ರತಾ ಠೇವಣಿ</div>
+                  <div id="hm-lim-deposit" class="stat-mini-val">₹0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="statMaxLimit">ಗರಿಷ್ಠ ಮಿತಿ</div>
+                  <div id="hm-lim-max" class="stat-mini-val">₹0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label" data-i18n="statPendingCash">ಬಾಕಿ ನಗದು</div>
+                  <div id="hm-lim-pending" class="stat-mini-val">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-split grid-split-even">
+              <div class="kt-card">
+                <h3 class="section-title" data-i18n="homeQuickActions">ತ್ವರಿತ ಕ್ರಿಯೆಗಳು</h3>
+                <div id="hm-quick-actions" class="quick-action-grid">
+                  <button type="button" class="qa-tile" data-nav="pigmy">
+                    <span class="qa-ico">💰</span><span data-i18n="qaPigmy">ಪಿಗ್ಮಿ ಸಂಗ್ರಹಣೆ</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="cashier" id="qa-btn-cashier">
+                    <span class="qa-ico">🏦</span><span data-i18n="qaCashier">ಕ್ಯಾಷಿಯರ್ ಮತ್ತು ಠೇವಣಿ</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="members">
+                    <span class="qa-ico">🧑‍🤝‍🧑</span><span data-i18n="qaAddMember">ಸದಸ್ಯರ ನೋಂದಣಿ</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="staff" id="qa-btn-staff">
+                    <span class="qa-ico">👥</span><span data-i18n="qaAppointStaff">ಸಿಬ್ಬಂದಿ / ಏಜೆಂಟ್ ನೇಮಕಾತಿ</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="loans">
+                    <span class="qa-ico">📄</span><span data-i18n="qaLoans">ಸಾಲ ನಿರ್ವಹಣೆ</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="reports">
+                    <span class="qa-ico">📊</span><span data-i18n="qaReports">ವರದಿಗಳು &amp; ಸ್ಟೇಟ್‌ಮೆಂಟ್</span>
+                  </button>
+                  <button type="button" class="qa-tile" data-nav="banking">
+                    <span class="qa-ico">🏧</span><span data-i18n="qaBanking">SB / RD / FD / Shares / Pool</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="kt-card">
+                <h3 class="section-title" data-i18n="homeRecentTitle">ಇತ್ತೀಚಿನ ಪಿಗ್ಮಿ ಸಂಗ್ರಹಣೆಗಳು</h3>
+                <div id="hm-recent-list" class="stack-col"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SECTION 7.3: PIGMY COLLECTION & CASHIER / DEPOSIT LIMITS
+               ================================================================= -->
+
+          <!-- TAB 2: PIGMY COLLECTION -->
+          <section id="tab-pigmy" class="stack-col d-none">
+            <div class="page-title-bar">
+              <h2 class="page-title" data-i18n="pgTitle">ಪಿಗ್ಮಿ ಸಂಗ್ರಹಣೆ</h2>
+              <button type="button" id="pg-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+            </div>
+
+            <div id="pg-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div id="pg-agent-picker-wrap" class="kt-card d-none">
+              <label for="pg-agent-select" class="form-label-lg" data-i18n="lblSelectAgent">ಪಿಗ್ಮಿ ಏಜೆಂಟ್ ಆಯ್ಕೆ ಮಾಡಿ</label>
+              <select id="pg-agent-select" class="input-touch"></select>
+            </div>
+
+            <div class="grid-split">
+              <div id="pg-limit-card" class="kt-card">
+                <div class="limit-header">
+                  <div class="min-w-0">
+                    <div id="pg-agent-name" class="item-name">-</div>
+                    <div id="pg-agent-id" class="item-sub">-</div>
+                  </div>
+                  <div class="tier-badge-wrap">
+                    <span id="pg-tier-badge" class="badge-tier">100%</span>
+                    <span id="pg-status-badge" class="role-badge badge-status-ok">-</span>
+                  </div>
+                </div>
+                <div class="limit-hero-row">
+                  <div>
+                    <div class="remaining-label" data-i18n="remainingLabel">ಉಳಿದ ಸಂಗ್ರಹಣೆ ಮಿತಿ</div>
+                    <div id="pg-remaining-amt" class="remaining-amount">₹0.00</div>
+                  </div>
+                  <span id="pg-used-pct" class="pct-pill">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="pg-progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="stats-grid-3">
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statDeposit">ಭದ್ರತಾ ಠೇವಣಿ</div>
+                    <div id="pg-deposit-amt" class="stat-mini-val">₹0</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statMaxLimit">ಗರಿಷ್ಠ ಮಿತಿ</div>
+                    <div id="pg-max-limit" class="stat-mini-val">₹0</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statPendingCash">ಬಾಕಿ ನಗದು</div>
+                    <div id="pg-pending-cash" class="stat-mini-val">₹0</div>
+                  </div>
+                </div>
+                <div class="today-strip">
+                  <span><span data-i18n="todayCashLabel">ಇಂದಿನ ನಗದು:</span> <strong id="pg-today-cash">₹0</strong></span>
+                  <span><span data-i18n="todayUpiLabel">ಇಂದಿನ UPI:</span> <strong id="pg-today-upi">₹0</strong></span>
+                  <span><span data-i18n="totalRemittedLabel">ಒಟ್ಟು ಜಮಾ:</span> <strong id="pg-total-remitted">₹0</strong></span>
+                </div>
+              </div>
+
+              <div class="stack-col">
+                <div id="pg-card-member-list" class="kt-card">
+                  <div class="section-title">
+                    <span data-i18n="pgMemberHeading">ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ</span>
+                    <span id="pg-member-count" class="role-badge">0</span>
+                  </div>
+                  <input type="search" id="pg-member-search" class="input-touch" data-i18n-ph="searchMemberPlaceholder" placeholder="ಹೆಸರು, ID, ಮೊಬೈಲ್ ಅಥವಾ ಗ್ರಾಮ...">
+                  <div id="pg-member-list" class="member-list"></div>
+                </div>
+
+                <div id="pg-card-entry" class="kt-card d-none">
+                  <div class="selected-member-card mb-2">
+                    <div class="min-w-0">
+                      <div id="pg-sel-name" class="item-name">-</div>
+                      <div id="pg-sel-meta" class="item-sub">-</div>
+                      <div class="fw-bold text-success mt-1" id="pg-sel-bal">₹0.00</div>
+                    </div>
+                    <button type="button" id="pg-btn-change-member" class="btn-change" data-i18n="btnChange">ಬದಲಾಯಿಸಿ</button>
+                  </div>
+
+                  <form id="pg-form-collect" autocomplete="off">
+                    <label for="pg-input-amount" class="form-label-lg" data-i18n="lblColAmount">ಸಂಗ್ರಹಣೆ ಮೊತ್ತ (ರೂ.)</label>
+                    <div class="amount-input-wrap">
+                      <span class="rupee-prefix">₹</span>
+                      <input type="number" id="pg-input-amount" class="input-touch" inputmode="decimal" min="1" step="0.01" placeholder="100" required>
+                    </div>
+                    <div class="chip-row-5">
+                      <button type="button" class="quick-chip pg-amt-chip" data-amt="50">₹50</button>
+                      <button type="button" class="quick-chip pg-amt-chip" data-amt="100">₹100</button>
+                      <button type="button" class="quick-chip pg-amt-chip" data-amt="200">₹200</button>
+                      <button type="button" class="quick-chip pg-amt-chip" data-amt="500">₹500</button>
+                      <button type="button" class="quick-chip pg-amt-chip" data-amt="1000">₹1000</button>
+                    </div>
+
+                    <div class="form-label-lg" data-i18n="lblPayMode">ಪಾವತಿ ವಿಧಾನ</div>
+                    <div class="mode-grid">
+                      <button type="button" id="pg-btn-mode-cash" class="mode-btn active-cash" data-i18n="modeCash">ನಗದು (CASH)</button>
+                      <button type="button" id="pg-btn-mode-upi" class="mode-btn" data-i18n="modeUpi">UPI</button>
+                    </div>
+
+                    <div id="pg-upi-wrap" class="form-group d-none">
+                      <label for="pg-input-upi-ref" class="form-label-lg" data-i18n="lblUpiRef">UPI Ref / UTR ಸಂಖ್ಯೆ</label>
+                      <input type="text" id="pg-input-upi-ref" class="input-touch" data-i18n-ph="phUpiRef" placeholder="Ex: 435612345678">
+                    </div>
+
+                    <button type="submit" id="pg-btn-submit" class="btn-kt-success" data-i18n="btnSaveReceipt">ಸಂಗ್ರಹಣೆ ಉಳಿಸಿ ಮತ್ತು ರಶೀದಿ</button>
+                  </form>
+                </div>
+
+                <div id="pg-card-receipt" class="kt-card d-none">
+                  <div class="kt-alert kt-alert-success text-center" data-i18n="rcpSavedBanner">ಸಂಗ್ರಹಣೆ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!</div>
+                  <div class="section-title" data-i18n="rcpPreviewTitle">58mm ರಶೀದಿ ಪೂರ್ವವೀಕ್ಷಣೆ</div>
+                  <div class="thermal-preview-wrap mb-2">
+                    <div id="pg-thermal-preview" class="thermal-paper"></div>
+                  </div>
+                  <button type="button" id="pg-btn-print" class="btn-thermal mb-2" data-i18n="btnPrint58">58mm ಪ್ರಿಂಟ್</button>
+                  <div class="share-grid">
+                    <button type="button" id="pg-btn-wa" class="btn-whatsapp" data-i18n="btnShareWa">WhatsApp</button>
+                    <button type="button" id="pg-btn-sms" class="btn-sms" data-i18n="btnShareSms">SMS</button>
+                  </div>
+                  <button type="button" id="pg-btn-copy" class="btn-outline-kt" data-i18n="btnCopyRcp">ರಶೀದಿ ವಿವರ ಕಾಪಿ ಮಾಡಿ</button>
+                  <div id="pg-copy-toast" class="toast-copy"></div>
+                  <button type="button" id="pg-btn-new" class="btn-kt-primary btn-new-col" data-i18n="btnNewCol">ಹೊಸ ಸಂಗ್ರಹಣೆ</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: CASHIER HANDOVER & DEPOSIT LIMIT CONTROL -->
+          <section id="tab-cashier" class="stack-col d-none">
+            <div class="page-title-bar">
+              <h2 class="page-title" data-i18n="csTitle">ಕ್ಯಾಷಿಯರ್ ಮತ್ತು ಠೇವಣಿ ಮಿತಿಗಳು</h2>
+              <button type="button" id="cs-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+            </div>
+
+            <div id="cs-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div id="cs-kpi-view" class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="csKpiAgents">ಒಟ್ಟು ಏಜೆಂಟ್‌ಗಳು</div>
+                <div id="cs-kpi-agents" class="kpi-val">0</div>
+              </div>
+              <div class="kpi-box alert-kpi">
+                <div class="kpi-label" data-i18n="csKpiPending">ಬಾಕಿ ನಗದು</div>
+                <div id="cs-kpi-pending" class="kpi-val text-danger">₹0</div>
+              </div>
+              <div class="kpi-box amber-kpi">
+                <div class="kpi-label" data-i18n="csKpiAlert">ಮಿತಿ ಎಚ್ಚರಿಕೆ</div>
+                <div id="cs-kpi-alert" class="kpi-val text-amber">0</div>
+              </div>
+              <div class="kpi-box green-kpi">
+                <div class="kpi-label" data-i18n="csKpiDeposit">ಒಟ್ಟು ಠೇವಣಿ</div>
+                <div id="cs-kpi-deposit" class="kpi-val text-success">₹0</div>
+              </div>
+            </div>
+
+            <div id="cs-roster-view" class="grid-split grid-split-even">
+              <div class="kt-card">
+                <div class="section-title">
+                  <span data-i18n="csRosterTitle">ಪಿಗ್ಮಿ ಏಜೆಂಟ್ ಪಟ್ಟಿ</span>
+                  <span id="cs-agent-count" class="role-badge">0</span>
+                </div>
+                <input type="search" id="cs-agent-search" class="input-touch" data-i18n-ph="csSearchPh" placeholder="ಏಜೆಂಟ್ ಹೆಸರು, ID, ಮೊಬೈಲ್...">
+                <div id="cs-filter-strip" class="filter-strip">
+                  <button type="button" class="filter-pill active" data-filter="ALL" data-i18n="csFilterAll">ಎಲ್ಲಾ</button>
+                  <button type="button" class="filter-pill" data-filter="PENDING" data-i18n="csFilterPending">ನಗದು ಬಾಕಿ</button>
+                  <button type="button" class="filter-pill" data-filter="ALERT" data-i18n="csFilterBlocked">ಮಿತಿ ಎಚ್ಚರಿಕೆ</button>
+                  <button type="button" class="filter-pill" data-filter="NODEP" data-i18n="csFilterNoDep">ಠೇವಣಿ ಇಲ್ಲ</button>
+                </div>
+                <div id="cs-agent-list" class="agent-list"></div>
+              </div>
+
+              <div id="cs-recent-view" class="kt-card">
+                <h3 class="section-title" data-i18n="csRecentTitle">ಇತ್ತೀಚಿನ ನಗದು ಜಮಾ (Handover)</h3>
+                <div id="cs-recent-list" class="stack-col"></div>
+              </div>
+            </div>
+
+            <div id="cs-detail-view" class="stack-col d-none">
+              <div class="kt-card">
+                <div class="flex-between mb-2">
+                  <button type="button" id="cs-btn-back-list" class="btn-back-link">← <span data-i18n="csBackToList">ಏಜೆಂಟ್ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ</span></button>
+                  <div class="tier-badge-wrap">
+                    <span id="cs-det-tier-badge" class="badge-tier">100%</span>
+                    <span id="cs-det-status-badge" class="role-badge">-</span>
+                  </div>
+                </div>
+                <div id="cs-det-name" class="item-name mb-1">-</div>
+                <div id="cs-det-meta" class="item-sub mb-2">-</div>
+                <div class="mini-progress-track">
+                  <div id="cs-det-progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="grid-4 mt-2">
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statDeposit">ಭದ್ರತಾ ಠೇವಣಿ</div>
+                    <div id="cs-det-deposit" class="stat-mini-val">₹0</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statMaxLimit">ಗರಿಷ್ಠ ಮಿತಿ</div>
+                    <div id="cs-det-max-limit" class="stat-mini-val">₹0</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statPendingCash">ಬಾಕಿ ನಗದು</div>
+                    <div id="cs-det-pending-cash" class="stat-mini-val text-danger">₹0</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-mini-label" data-i18n="statRemainingShort">ಉಳಿದ ಮಿತಿ</div>
+                    <div id="cs-det-remaining-limit" class="stat-mini-val text-success">₹0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-grid">
+                <button type="button" id="cs-tab-remit" class="seg-tab active" data-i18n="csTabRemit">ನಗದು ಜಮಾ (Handover)</button>
+                <button type="button" id="cs-tab-deposit" class="seg-tab" data-i18n="csTabDeposit">ಠೇವಣಿ ಮಿತಿ (100/150/200%)</button>
+              </div>
+
+              <div id="cs-panel-remit" class="kt-card">
+                <h3 class="section-title" data-i18n="csRemitHeading">ನಗದು ಹಸ್ತಾಂತರ ಪರಿಶೀಲನೆ</h3>
+                <div class="due-banner">
+                  <div>
+                    <div class="remaining-label" data-i18n="csDueBanner">ಜಮಾ ಆಗದ ಬಾಕಿ ನಗದು</div>
+                    <div id="cs-due-amt" class="due-banner-amt">₹0.00</div>
+                  </div>
+                  <button type="button" id="cs-btn-fill-full" class="btn-outline-kt btn-sm-kt" data-i18n="csBtnFillFull">ಪೂರ್ಣ ಮೊತ್ತ</button>
+                </div>
+
+                <form id="cs-form-remit" autocomplete="off">
+                  <label for="cs-remit-amount" class="form-label-lg" data-i18n="csRemitAmtLbl">ಪಡೆದ ನಗದು ಮೊತ್ತ (ರೂ.)</label>
+                  <div class="amount-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input type="number" id="cs-remit-amount" class="input-touch" inputmode="decimal" min="1" step="0.01" required>
+                  </div>
+                  <div class="chip-row-4">
+                    <button type="button" class="quick-chip cs-amt-chip" data-amt="500">₹500</button>
+                    <button type="button" class="quick-chip cs-amt-chip" data-amt="1000">₹1000</button>
+                    <button type="button" class="quick-chip cs-amt-chip" data-amt="5000">₹5000</button>
+                    <button type="button" id="cs-chip-full" class="quick-chip" data-i18n="csChipFull">ಪೂರ್ಣ</button>
+                  </div>
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label for="cs-remit-ref" class="form-label-lg" data-i18n="csRefLbl">ರಶೀದಿ / ವೋಚರ್ Ref</label>
+                      <input type="text" id="cs-remit-ref" class="input-touch" data-i18n-ph="csRefPh" placeholder="Ex: CRV/001">
+                    </div>
+                    <div class="form-group">
+                      <label for="cs-remit-remarks" class="form-label-lg" data-i18n="csRemarksLbl">ಟಿಪ್ಪಣಿ</label>
+                      <input type="text" id="cs-remit-remarks" class="input-touch" data-i18n-ph="csRemarksPh" placeholder="Evening cash handover">
+                    </div>
+                  </div>
+                  <div class="preview-box">
+                    <div class="preview-row"><span data-i18n="csPrevHandover">ಜಮಾ ಮೊತ್ತ</span><span id="cs-prev-handover">₹0.00</span></div>
+                    <div class="preview-row"><span data-i18n="csPrevPendingAfter">ನಂತರದ ಬಾಕಿ ನಗದು</span><span id="cs-prev-pending-after">₹0.00</span></div>
+                    <div class="preview-row big"><span data-i18n="csPrevNewLimit">ಹೊಸ ಉಳಿದ ಮಿತಿ</span><span id="cs-prev-new-limit">₹0.00</span></div>
+                  </div>
+                  <button type="submit" id="cs-btn-verify-remit" class="btn-kt-success" data-i18n="csBtnVerifyRemit">ನಗದು ದೃಢೀಕರಿಸಿ ಮತ್ತು ವೋಚರ್</button>
+                </form>
+              </div>
+
+              <div id="cs-panel-deposit" class="kt-card d-none">
+                <h3 class="section-title" data-i18n="csDepositHeading">ಭದ್ರತಾ ಠೇವಣಿ ಮತ್ತು ಮಿತಿ % ನಿಯಂತ್ರಣ</h3>
+                <div id="cs-readonly-note" class="kt-alert kt-alert-warning d-none" data-i18n="csReadOnlyNote">ಭದ್ರತಾ ಠೇವಣಿ ಬದಲಾಯಿಸುವ ಅಧಿಕಾರ Manager/Admin ಗೆ ಮಾತ್ರ ಇದೆ.</div>
+                <form id="cs-form-deposit" autocomplete="off">
+                  <label for="cs-dep-amount" class="form-label-lg" data-i18n="csDepAmtLbl">ಭದ್ರತಾ ಠೇವಣಿ ಮೊತ್ತ (ರೂ.)</label>
+                  <div class="amount-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input type="number" id="cs-dep-amount" class="input-touch" inputmode="decimal" min="0" step="100" required>
+                  </div>
+                  <div class="form-label-lg" data-i18n="csLimitPctLbl">ಅನುಮೋದಿತ ಸಂಗ್ರಹಣೆ ಮಿತಿ (%)</div>
+                  <div class="tier-grid">
+                    <button type="button" id="cs-dep-pct-100" class="tier-radio-btn active" data-pct="100">
+                      <span class="pct">100%</span><span class="mult">1.0×</span>
+                    </button>
+                    <button type="button" id="cs-dep-pct-150" class="tier-radio-btn" data-pct="150">
+                      <span class="pct">150%</span><span class="mult">1.5×</span>
+                    </button>
+                    <button type="button" id="cs-dep-pct-200" class="tier-radio-btn" data-pct="200">
+                      <span class="pct">200%</span><span class="mult">2.0×</span>
+                    </button>
+                  </div>
+                  <div class="preview-box">
+                    <div class="preview-row"><span data-i18n="csPrevTierPct">ಮಿತಿ ಶೇಕಡಾ</span><span id="cs-prev-tier-pct">100%</span></div>
+                    <div class="preview-row"><span data-i18n="csPrevExposure">ಕೈಯಲ್ಲಿರುವ ನಗದು</span><span id="cs-prev-exposure">₹0.00</span></div>
+                    <div class="preview-row"><span data-i18n="csPrevMaxLimit">ಹೊಸ ಗರಿಷ್ಠ ಮಿತಿ</span><span id="cs-prev-max-limit">₹0.00</span></div>
+                    <div class="preview-row big"><span data-i18n="csPrevRemLimit">ಉಳಿಯುವ ಮಿತಿ</span><span id="cs-prev-rem-limit">₹0.00</span></div>
+                  </div>
+                  <button type="submit" id="cs-btn-save-deposit" class="btn-kt-primary" data-i18n="csBtnSaveDeposit">ಠೇವಣಿ ಮಿತಿ ಉಳಿಸಿ</button>
+                </form>
+              </div>
+            </div>
+
+            <div id="cs-voucher-view" class="kt-card d-none">
+              <div class="kt-alert kt-alert-success text-center" data-i18n="csVoucherSaved">ನಗದು ಹಸ್ತಾಂತರ ಯಶಸ್ವಿಯಾಗಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ!</div>
+              <div class="section-title" data-i18n="csVoucherTitle">58mm ನಗದು ವೋಚರ್ ಪೂರ್ವವೀಕ್ಷಣೆ</div>
+              <div class="thermal-preview-wrap mb-2">
+                <div id="cs-thermal-preview" class="thermal-paper"></div>
+              </div>
+              <button type="button" id="cs-btn-print" class="btn-thermal mb-2" data-i18n="btnPrint58">58mm ಪ್ರಿಂಟ್</button>
+              <div class="share-grid">
+                <button type="button" id="cs-btn-wa" class="btn-whatsapp" data-i18n="btnShareWa">WhatsApp</button>
+                <button type="button" id="cs-btn-sms" class="btn-sms" data-i18n="btnShareSms">SMS</button>
+              </div>
+              <button type="button" id="cs-btn-copy" class="btn-outline-kt" data-i18n="csBtnCopy">ವೋಚರ್ ವಿವರ ಕಾಪಿ ಮಾಡಿ</button>
+              <div id="cs-copy-toast" class="toast-copy"></div>
+              <button type="button" id="cs-btn-new-remit" class="btn-kt-primary btn-new-col" data-i18n="csBtnBackAgent">ಈ ಏಜೆಂಟ್ ವಿವರಕ್ಕೆ ಹಿಂತಿರುಗಿ</button>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SECTION 7.4: STAFF / VACANCIES & MEMBERS DIRECTORY
+               ================================================================= -->
+
+          <!-- TAB 4: STAFF & VACANCY MANAGEMENT -->
+          <section id="tab-staff" class="stack-col d-none">
+            <div class="page-title-bar">
+              <div>
+                <h2 class="page-title" data-i18n="stTitle">ಸಿಬ್ಬಂದಿ ಮತ್ತು ಪಿಗ್ಮಿ ಏಜೆಂಟ್ ನೇಮಕಾತಿ</h2>
+                <p class="page-subtitle" data-i18n="stSub">ಹುದ್ದೆಗಳ ಭರ್ತಿ, ಖಾಲಿ ಸ್ಥಾನಗಳ ಸೂಚಕಗಳು (Vacancy) ಮತ್ತು ಹೆಚ್ಚುವರಿ ಜವಾಬ್ದಾರಿಗಳು.</p>
+              </div>
+              <div class="flex-row">
+                <button type="button" id="st-btn-add-top" class="btn-kt-primary btn-sm-kt" data-i18n="stAddNew">+ ಹೊಸ ಸಿಬ್ಬಂದಿ ನೇಮಿಸಿ</button>
+                <button type="button" id="st-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+              </div>
+            </div>
+
+            <div id="st-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div class="tab-grid tab-grid-3">
+              <button type="button" id="st-tab-list" class="seg-tab active" data-i18n="stTabList">ಸಿಬ್ಬಂದಿ ಪಟ್ಟಿ</button>
+              <button type="button" id="st-tab-form" class="seg-tab" data-i18n="stTabForm">ನೇಮಕಾತಿ / ತಿದ್ದುಪಡಿ</button>
+              <button type="button" id="st-tab-vacancy" class="seg-tab" data-i18n="stTabVacancy">ಖಾಲಿ ಹುದ್ದೆಗಳು &amp; ಸ್ಥಳಗಳು</button>
+            </div>
+
+            <div id="st-panel-list" class="kt-card">
+              <div class="flex-between mb-2">
+                <input type="search" id="st-search" class="input-touch" style="max-width:420px;" data-i18n-ph="stSearchPh" placeholder="ಹೆಸರು, Staff ID, ಮೊಬೈಲ್, ಗ್ರಾಮ...">
+                <span id="st-count" class="role-badge">0</span>
+              </div>
+              <div id="st-filter-strip" class="filter-strip">
+                <button type="button" class="filter-pill active" data-filter="ALL" data-i18n="stFilterAll">ಎಲ್ಲಾ</button>
+                <button type="button" class="filter-pill" data-filter="ACTIVE" data-i18n="stFilterActive">ಸಕ್ರಿಯ</button>
+                <button type="button" class="filter-pill" data-filter="ALERT" data-i18n="stFilterVacant">ಠೇವಣಿ ಇಲ್ಲ / ಎಚ್ಚರಿಕೆ</button>
+                <button type="button" class="filter-pill" data-filter="INACTIVE" data-i18n="stFilterInactive">ನಿಷ್ಕ್ರಿಯ</button>
+              </div>
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th>Staff</th>
+                      <th data-i18n="lblRole">ಹುದ್ದೆ / ಪಾತ್ರ</th>
+                      <th>Location</th>
+                      <th data-i18n="lblMobileCol">ಮೊಬೈಲ್</th>
+                      <th>Deposit / Limit</th>
+                      <th>PIN</th>
+                      <th data-i18n="lblStatus">ಸ್ಥಿತಿ</th>
+                      <th data-i18n="lblActions">ಕ್ರಿಯೆಗಳು</th>
+                    </tr>
+                  </thead>
+                  <tbody id="st-list-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="st-panel-form" class="kt-card d-none">
+              <h3 id="st-form-heading" class="section-title" data-i18n="stAddNew">+ ಹೊಸ ಸಿಬ್ಬಂದಿ ನೇಮಿಸಿ</h3>
+              <div id="st-lock-banner" class="kt-alert kt-alert-info d-none"></div>
+
+              <form id="st-form" autocomplete="off">
+                <input type="hidden" id="st-staff-id" value="">
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="st-full-name" class="form-label-lg" data-i18n="stLblFullName">ಪೂರ್ಣ ಹೆಸರು</label>
+                    <input type="text" id="st-full-name" class="input-touch" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-mobile" class="form-label-lg" data-i18n="lblMobile">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+                    <input type="tel" id="st-mobile" class="input-touch" inputmode="numeric" maxlength="10" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-email" class="form-label-lg" data-i18n="stLblEmail">ಇಮೇಲ್ ID</label>
+                    <input type="email" id="st-email" class="input-touch" required>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="st-primary-role" class="form-label-lg" data-i18n="stLblPrimaryRole">ಮುಖ್ಯ ಹುದ್ದೆ (Primary Role)</label>
+                    <select id="st-primary-role" class="input-touch" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-status" class="form-label-lg" data-i18n="lblStatus">ಸ್ಥಿತಿ</label>
+                    <select id="st-status" class="input-touch">
+                      <option value="ACTIVE" data-i18n="activeLabel">ಸಕ್ರಿಯ (ACTIVE)</option>
+                      <option value="INACTIVE" data-i18n="inactiveLabel">ನಿಷ್ಕ್ರಿಯ (INACTIVE)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-lg" data-i18n="stLblAddRoles">ಹೆಚ್ಚುವರಿ ಜವಾಬ್ದಾರಿಗಳು (Multi-Role Coverage)</div>
+                  <div id="st-extra-roles-wrap" class="role-check-grid"></div>
+                  <div class="form-hint" data-i18n="stAddRolesHint">ಖಾಲಿ ಹುದ್ದೆಯನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಭಾಯಿಸಲು ಇಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ.</div>
+                </div>
+
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label for="st-district" class="form-label-lg" data-i18n="lblDistrict">ಜಿಲ್ಲೆ</label>
+                    <input type="text" id="st-district" class="input-touch" list="dl-districts" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-taluk" class="form-label-lg" data-i18n="lblTaluk">ತಾಲೂಕು</label>
+                    <input type="text" id="st-taluk" class="input-touch" list="dl-taluks" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-panchayath" class="form-label-lg" data-i18n="lblPanchayath">ಪಂಚಾಯತಿ</label>
+                    <input type="text" id="st-panchayath" class="input-touch" list="dl-panchayaths">
+                  </div>
+                  <div class="form-group">
+                    <label for="st-village" class="form-label-lg" data-i18n="lblVillage">ಗ್ರಾಮ</label>
+                    <input type="text" id="st-village" class="input-touch" list="dl-villages">
+                  </div>
+                </div>
+
+                <div id="st-deposit-wrap" class="grid-2">
+                  <div class="form-group">
+                    <label for="st-dep-amt" class="form-label-lg" data-i18n="stLblDeposit">ಭದ್ರತಾ ಠೇವಣಿ ಮೊತ್ತ (ರೂ.)</label>
+                    <input type="number" id="st-dep-amt" class="input-touch" min="0" step="100" value="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="st-limit-pct" class="form-label-lg" data-i18n="stLblLimitPct">ಸಂಗ್ರಹಣೆ ಮಿತಿ (%)</label>
+                    <select id="st-limit-pct" class="input-touch">
+                      <option value="100">100% (1.0×)</option>
+                      <option value="150">150% (1.5×)</option>
+                      <option value="200">200% (2.0×)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-lg" data-i18n="lblPhoto">ಭಾವಚಿತ್ರ (ಐಚ್ಛಿಕ)</div>
+                  <div class="photo-upload-box">
+                    <div id="st-photo-preview" class="avatar-thumb">👤</div>
+                    <div class="min-w-0 flex-1">
+                      <input type="file" id="st-photo-input" accept="image/*" class="input-touch" style="padding:6px;">
+                      <div class="flex-between mt-1">
+                        <span id="st-photo-status" class="form-hint" data-i18n="phPhotoHint">JPG/PNG/WebP — Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</span>
+                        <button type="button" id="st-btn-clear-photo" class="btn-outline-kt btn-sm-kt d-none" data-i18n="imgRemove">ಚಿತ್ರ ತೆಗೆಯಿರಿ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="st-reset-pin-wrap" class="form-group d-none">
+                  <label class="role-check-label">
+                    <input type="checkbox" id="st-reset-pin-chk">
+                    <span data-i18n="stLblResetPin">ಮುಂದಿನ ಲಾಗಿನ್‌ನಲ್ಲಿ ಹೊಸ PIN ಸೆಟ್ ಮಾಡಲು ರಿಸೆಟ್ ಮಾಡಿ</span>
+                  </label>
+                </div>
+
+                <div class="flex-wrap">
+                  <button type="submit" id="st-btn-save" class="btn-kt-success btn-auto" data-i18n="stBtnSave">ಸಿಬ್ಬಂದಿ ವಿವರ ಉಳಿಸಿ</button>
+                  <button type="button" id="st-btn-cancel" class="btn-outline-kt btn-auto" data-i18n="btnCancel">ರದ್ದುಮಾಡಿ</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="st-panel-vacancy" class="stack-col d-none">
+              <div id="st-vac-summary-grid" class="kpi-grid"></div>
+
+              <div id="st-vac-form-card" class="kt-card">
+                <h3 class="section-title" data-i18n="stVacAddHeading">ಹೊಸ ಸ್ಥಳ / ಮಂಜೂರಾದ ಹುದ್ದೆ ಸೇರಿಸಿ</h3>
+                <form id="st-loc-form" autocomplete="off">
+                  <div class="grid-3">
+                    <div class="form-group">
+                      <label for="st-loc-district" class="form-label-lg" data-i18n="lblDistrict">ಜಿಲ್ಲೆ</label>
+                      <input type="text" id="st-loc-district" class="input-touch" list="dl-districts" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="st-loc-taluk" class="form-label-lg" data-i18n="lblTaluk">ತಾಲೂಕು</label>
+                      <input type="text" id="st-loc-taluk" class="input-touch" list="dl-taluks" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="st-loc-panchayath" class="form-label-lg" data-i18n="lblPanchayath">ಪಂಚಾಯತಿ</label>
+                      <input type="text" id="st-loc-panchayath" class="input-touch" list="dl-panchayaths">
+                    </div>
+                  </div>
+                  <div class="grid-3">
+                    <div class="form-group">
+                      <label for="st-loc-village" class="form-label-lg" data-i18n="lblVillage">ಗ್ರಾಮ</label>
+                      <input type="text" id="st-loc-village" class="input-touch" list="dl-villages">
+                    </div>
+                    <div class="form-group">
+                      <label for="st-loc-role" class="form-label-lg" data-i18n="stLblTargetRole">ಅಗತ್ಯವಿರುವ ಹುದ್ದೆ</label>
+                      <select id="st-loc-role" class="input-touch" required></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="st-loc-sanctioned" class="form-label-lg" data-i18n="stLblSanctioned">ಮಂಜೂರಾದ ಸಂಖ್ಯೆ</label>
+                      <input type="number" id="st-loc-sanctioned" class="input-touch" min="1" max="50" value="1" required>
+                    </div>
+                  </div>
+                  <button type="submit" id="st-btn-save-loc" class="btn-kt-primary btn-auto" data-i18n="stBtnSaveLoc">ಸ್ಥಳ &amp; ಹುದ್ದೆ ಉಳಿಸಿ</button>
+                </form>
+              </div>
+
+              <div class="kt-card">
+                <h3 class="section-title" data-i18n="stVacHeading">ಮಂಜೂರಾದ &amp; ಖಾಲಿ ಹುದ್ದೆಗಳು</h3>
+                <div id="st-vac-list" class="grid-2"></div>
+              </div>
+            </div>
+          </section>
+
+          <datalist id="dl-districts"></datalist>
+          <datalist id="dl-taluks"></datalist>
+          <datalist id="dl-panchayaths"></datalist>
+          <datalist id="dl-villages"></datalist>
+
+          <!-- TAB 5: MEMBERS DIRECTORY -->
+          <section id="tab-members" class="stack-col d-none">
+            <div class="page-title-bar">
+              <div>
+                <h2 class="page-title" data-i18n="mbTitle">ಸದಸ್ಯರ ನೋಂದಣಿ ಮತ್ತು ಪಟ್ಟಿ</h2>
+                <p class="page-subtitle" data-i18n="mbSub">ಗ್ರಾಮವಾರು ಸದಸ್ಯರು, ನಾಮಿನಿ ವಿವರ, ಷೇರು ಬಂಡವಾಳ ಮತ್ತು Drive ಫೋಟೋ.</p>
+              </div>
+              <div class="flex-row">
+                <button type="button" id="mb-btn-add-top" class="btn-kt-primary btn-sm-kt" data-i18n="mbAddNew">+ ಹೊಸ ಸದಸ್ಯ ಸೇರಿಸಿ</button>
+                <button type="button" id="mb-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+              </div>
+            </div>
+
+            <div id="mb-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div class="tab-grid">
+              <button type="button" id="mb-tab-list" class="seg-tab active" data-i18n="mbTabList">ಸದಸ್ಯರ ಪಟ್ಟಿ</button>
+              <button type="button" id="mb-tab-form" class="seg-tab" data-i18n="mbTabForm">ಹೊಸ ಸದಸ್ಯ / ತಿದ್ದುಪಡಿ</button>
+            </div>
+
+            <div id="mb-panel-list" class="kt-card">
+              <div class="flex-between mb-2">
+                <input type="search" id="mb-search" class="input-touch" style="max-width:440px;" data-i18n-ph="mbSearchPh" placeholder="ಹೆಸರು, Member ID, ಮೊಬೈಲ್, ಗ್ರಾಮ...">
+                <span id="mb-count" class="role-badge">0</span>
+              </div>
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th data-i18n="lblMobileCol">ಮೊಬೈಲ್</th>
+                      <th data-i18n="lblVillage">ಗ್ರಾಮ</th>
+                      <th data-i18n="rpColAgent">ಏಜೆಂಟ್</th>
+                      <th class="text-right" data-i18n="mbPigmyBal">ಪಿಗ್ಮಿ ಉಳಿತಾಯ</th>
+                      <th class="text-right" data-i18n="mbShareCap">ಷೇರು</th>
+                      <th data-i18n="lblStatus">ಸ್ಥಿತಿ</th>
+                      <th data-i18n="lblActions">ಕ್ರಿಯೆಗಳು</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mb-list-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="mb-panel-form" class="kt-card d-none">
+              <h3 id="mb-form-heading" class="section-title" data-i18n="mbAddNew">+ ಹೊಸ ಸದಸ್ಯ ಸೇರಿಸಿ</h3>
+              <form id="mb-form" autocomplete="off">
+                <input type="hidden" id="mb-member-id" value="">
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="mb-full-name" class="form-label-lg" data-i18n="mbLblName">ಸದಸ್ಯರ ಪೂರ್ಣ ಹೆಸರು</label>
+                    <input type="text" id="mb-full-name" class="input-touch" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-mobile" class="form-label-lg" data-i18n="lblMobile">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+                    <input type="tel" id="mb-mobile" class="input-touch" inputmode="numeric" maxlength="10" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-email" class="form-label-lg" data-i18n="stLblEmail">ಇಮೇಲ್ ID</label>
+                    <input type="email" id="mb-email" class="input-touch" placeholder="optional@email.com">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mb-address" class="form-label-lg" data-i18n="mbLblAddress">ಪೂರ್ಣ ವಿಳಾಸ</label>
+                  <input type="text" id="mb-address" class="input-touch">
+                </div>
+
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label for="mb-district" class="form-label-lg" data-i18n="lblDistrict">ಜಿಲ್ಲೆ</label>
+                    <input type="text" id="mb-district" class="input-touch" list="dl-districts" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-taluk" class="form-label-lg" data-i18n="lblTaluk">ತಾಲೂಕು</label>
+                    <input type="text" id="mb-taluk" class="input-touch" list="dl-taluks" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-panchayath" class="form-label-lg" data-i18n="lblPanchayath">ಪಂಚಾಯತಿ</label>
+                    <input type="text" id="mb-panchayath" class="input-touch" list="dl-panchayaths">
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-village" class="form-label-lg" data-i18n="lblVillage">ಗ್ರಾಮ</label>
+                    <input type="text" id="mb-village" class="input-touch" list="dl-villages" required>
+                  </div>
+                </div>
+
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="mb-agent" class="form-label-lg" data-i18n="mbLblAgent">ನಿಯೋಜಿತ ಪಿಗ್ಮಿ ಏಜೆಂಟ್</label>
+                    <select id="mb-agent" class="input-touch"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-share-cap" class="form-label-lg" data-i18n="mbLblShareCap">ಷೇರು ಬಂಡವಾಳ (ರೂ.)</label>
+                    <input type="number" id="mb-share-cap" class="input-touch" min="0" step="50" value="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-status" class="form-label-lg" data-i18n="lblStatus">ಸ್ಥಿತಿ</label>
+                    <select id="mb-status" class="input-touch">
+                      <option value="ACTIVE" data-i18n="activeLabel">ಸಕ್ರಿಯ (ACTIVE)</option>
+                      <option value="INACTIVE" data-i18n="inactiveLabel">ನಿಷ್ಕ್ರಿಯ (INACTIVE)</option>
+                      <option value="CLOSED" data-i18n="closedLabel">ಮುಚ್ಚಲಾಗಿದೆ (CLOSED)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="mb-nominee-name" class="form-label-lg" data-i18n="mbLblNomineeName">ನಾಮಿನಿ ಹೆಸರು</label>
+                    <input type="text" id="mb-nominee-name" class="input-touch">
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-nominee-rel" class="form-label-lg" data-i18n="mbLblNomineeRel">ನಾಮಿನಿ ಸಂಬಂಧ</label>
+                    <input type="text" id="mb-nominee-rel" class="input-touch">
+                  </div>
+                  <div class="form-group">
+                    <label for="mb-nominee-mob" class="form-label-lg" data-i18n="mbLblNomineeMob">ನಾಮಿನಿ ಮೊಬೈಲ್</label>
+                    <input type="tel" id="mb-nominee-mob" class="input-touch" inputmode="numeric" maxlength="10">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-lg" data-i18n="lblPhoto">ಭಾವಚಿತ್ರ (ಐಚ್ಛಿಕ)</div>
+                  <div class="photo-upload-box">
+                    <div id="mb-photo-preview" class="avatar-thumb">🧑</div>
+                    <div class="min-w-0 flex-1">
+                      <input type="file" id="mb-photo-input" accept="image/*" class="input-touch" style="padding:6px;">
+                      <div class="flex-between mt-1">
+                        <span id="mb-photo-status" class="form-hint" data-i18n="phPhotoHint">JPG/PNG/WebP — Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</span>
+                        <button type="button" id="mb-btn-clear-photo" class="btn-outline-kt btn-sm-kt d-none" data-i18n="imgRemove">ಚಿತ್ರ ತೆಗೆಯಿರಿ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-wrap">
+                  <button type="submit" id="mb-btn-save" class="btn-kt-success btn-auto" data-i18n="mbBtnSave">ಸದಸ್ಯರ ವಿವರ ಉಳಿಸಿ</button>
+                  <button type="button" id="mb-btn-cancel" class="btn-outline-kt btn-auto" data-i18n="btnCancel">ರದ್ದುಮಾಡಿ</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SECTION 7.5: LOANS, REPORTS, STATEMENTS & AUDIT LOGS
+               ================================================================= -->
+
+          <!-- TAB 6: LOANS & MULTI-TIER APPROVALS -->
+          <section id="tab-loans" class="stack-col d-none">
+            <div class="page-title-bar">
+              <div>
+                <h2 class="page-title" data-i18n="lnTitle">ಸಾಲಗಳು ಮತ್ತು ಬಹು-ಹಂತದ ಅನುಮೋದನೆ</h2>
+                <p class="page-subtitle" data-i18n="lnSub">ಸದಸ್ಯರ ಜಾಮೀನುದಾರರು (Guarantors), EMI ಲೆಕ್ಕಾಚಾರ &amp; 3-ಹಂತದ ಮಂಜೂರಾತಿ ಸರಪಳಿ.</p>
+              </div>
+              <button type="button" id="ln-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+            </div>
+
+            <div id="ln-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="lnKpiTotal">ಒಟ್ಟು ಅರ್ಜಿಗಳು</div>
+                <div id="ln-kpi-total" class="kpi-val">0</div>
+              </div>
+              <div class="kpi-box amber-kpi">
+                <div class="kpi-label" data-i18n="lnKpiPending">ಪರಿಶೀಲನೆಯಲ್ಲಿ</div>
+                <div id="ln-kpi-pending" class="kpi-val text-amber">0</div>
+              </div>
+              <div class="kpi-box alert-kpi">
+                <div class="kpi-label" data-i18n="lnKpiAction">ನಿಮ್ಮ ಅನುಮೋದನೆ ಬಾಕಿ</div>
+                <div id="ln-kpi-action" class="kpi-val text-danger">0</div>
+              </div>
+              <div class="kpi-box green-kpi">
+                <div class="kpi-label" data-i18n="lnKpiApproved">ಮಂಜೂರಾದ ಮೊತ್ತ</div>
+                <div id="ln-kpi-approved" class="kpi-val text-success">₹0</div>
+              </div>
+            </div>
+
+            <div class="tab-grid">
+              <button type="button" id="ln-tab-queue" class="seg-tab active" data-i18n="lnTabQueue">ಸಾಲದ ಅರ್ಜಿಗಳು</button>
+              <button type="button" id="ln-tab-apply" class="seg-tab" data-i18n="lnTabApply">ಹೊಸ ಸಾಲ ಅರ್ಜಿ</button>
+            </div>
+
+            <div id="ln-panel-queue" class="kt-card">
+              <div class="flex-between mb-2">
+                <div id="ln-filter-strip" class="filter-strip" style="margin:0;">
+                  <button type="button" class="filter-pill active" data-filter="ALL" data-i18n="lnFilterAll">ಎಲ್ಲಾ</button>
+                  <button type="button" class="filter-pill" data-filter="ACTION" data-i18n="lnFilterAction">ನನ್ನ ಅನುಮೋದನೆಗೆ</button>
+                  <button type="button" class="filter-pill" data-filter="PENDING" data-i18n="lnFilterPending">ಬಾಕಿ</button>
+                  <button type="button" class="filter-pill" data-filter="APPROVED" data-i18n="lnFilterApproved">ಮಂಜೂರು</button>
+                  <button type="button" class="filter-pill" data-filter="REJECTED" data-i18n="lnFilterRejected">ತಿರಸ್ಕೃತ</button>
+                </div>
+                <input type="search" id="ln-search" class="input-touch" style="max-width:300px;" data-i18n-ph="phSearch" placeholder="ಹುಡುಕಿ...">
+              </div>
+              <div id="ln-queue-list" class="grid-2 mt-2"></div>
+            </div>
+
+            <div id="ln-panel-apply" class="kt-card d-none">
+              <h3 class="section-title" data-i18n="lnApplyHeading">ಹೊಸ ಸಾಲ ಅರ್ಜಿ ನಮೂನೆ</h3>
+              <form id="ln-form-apply" autocomplete="off">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="ln-applicant" class="form-label-lg" data-i18n="lnLblApplicant">ಸಾಲಗಾರ ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ</label>
+                    <select id="ln-applicant" class="input-touch" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ln-type" class="form-label-lg" data-i18n="lnLblType">ಸಾಲದ ಪ್ರಕಾರ</label>
+                    <select id="ln-type" class="input-touch" required></select>
+                  </div>
+                </div>
+
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="ln-req-amt" class="form-label-lg" data-i18n="lnLblReqAmt">ಕೋರಿದ ಸಾಲದ ಮೊತ್ತ (ರೂ.)</label>
+                    <input type="number" id="ln-req-amt" class="input-touch" min="1000" step="100" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="ln-rate" class="form-label-lg" data-i18n="lnLblRate">ವಾರ್ಷಿಕ ಬಡ್ಡಿ ದರ (%)</label>
+                    <input type="number" id="ln-rate" class="input-touch" min="0" max="40" step="0.25" value="12" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="ln-tenure" class="form-label-lg" data-i18n="lnLblTenure">ಮರುಪಾವತಿ ಅವಧಿ (ತಿಂಗಳುಗಳು)</label>
+                    <input type="number" id="ln-tenure" class="input-touch" min="1" max="120" step="1" value="12" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="ln-purpose" class="form-label-lg" data-i18n="lnLblPurpose">ಸಾಲದ ಉದ್ದೇಶ</label>
+                  <input type="text" id="ln-purpose" class="input-touch" data-i18n-ph="lnPhPurpose" placeholder="Ex: Small business expansion" required>
+                </div>
+
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="ln-g1" class="form-label-lg" data-i18n="lnLblG1">ಜಾಮೀನುದಾರರು 1 (ಕಡ್ಡಾಯ)</label>
+                    <select id="ln-g1" class="input-touch" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ln-g2" class="form-label-lg" data-i18n="lnLblG2">ಜಾಮೀನುದಾರರು 2</label>
+                    <select id="ln-g2" class="input-touch"></select>
+                    <div id="ln-g2-req-hint" class="form-hint" data-i18n="lnG2RequiredNote">₹25,000 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಸಾಲಕ್ಕೆ 2ನೇ ಜಾಮೀನುದಾರರು ಕಡ್ಡಾಯ.</div>
+                  </div>
+                </div>
+
+                <div class="preview-box">
+                  <div class="fw-800 text-primary mb-2" data-i18n="lnEmiPreview">ಅಂದಾಜು EMI ಲೆಕ್ಕಾಚಾರ</div>
+                  <div class="grid-3">
+                    <div class="stat-mini">
+                      <div class="stat-mini-label" data-i18n="lnMonthlyEmi">ತಿಂಗಳ EMI</div>
+                      <div id="ln-emi-val" class="stat-mini-val text-primary">₹0.00</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-label" data-i18n="lnTotalInterest">ಒಟ್ಟು ಬಡ್ಡಿ</div>
+                      <div id="ln-int-val" class="stat-mini-val text-amber">₹0.00</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-label" data-i18n="lnTotalPayable">ಒಟ್ಟು ಮರುಪಾವತಿ</div>
+                      <div id="ln-tot-val" class="stat-mini-val">₹0.00</div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" id="ln-btn-apply" class="btn-kt-success btn-auto" data-i18n="lnBtnApply">ಸಾಲ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 7: REPORTS, STATEMENTS & AUDIT LOGS -->
+          <section id="tab-reports" class="stack-col d-none">
+            <div class="page-title-bar">
+              <div>
+                <h2 class="page-title" data-i18n="rpTitle">ವರದಿಗಳು, ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಮತ್ತು ವೋಚರ್‌ಗಳು</h2>
+                <p class="page-subtitle" data-i18n="rpSub">ನಗದು vs UPI ವರದಿ, ಏಜೆಂಟ್ ಸಾರಾಂಶ, ಸದಸ್ಯರ ಪಾಸ್‌ಬುಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಮತ್ತು A4/A5/58mm ಮುದ್ರಣ.</p>
+              </div>
+              <button type="button" id="rp-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+            </div>
+
+            <div id="rp-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+
+            <div class="filter-strip" style="margin:0;">
+              <button type="button" id="rp-tab-coll" class="filter-pill active" data-rp="coll" data-i18n="rpTabColl">ಸಂಗ್ರಹಣೆ (Cash/UPI)</button>
+              <button type="button" id="rp-tab-daily" class="filter-pill" data-rp="daily" data-i18n="rpTabDaily">ದೈನಂದಿನ ಸಾರಾಂಶ</button>
+              <button type="button" id="rp-tab-agent" class="filter-pill" data-rp="agent" data-i18n="rpTabAgent">ಏಜೆಂಟ್‌ವಾರು</button>
+              <button type="button" id="rp-tab-remit" class="filter-pill" data-rp="remit" data-i18n="rpTabRemit">ನಗದು ಜಮಾ ಲೆಡ್ಜರ್</button>
+              <button type="button" id="rp-tab-stmt" class="filter-pill" data-rp="stmt" data-i18n="rpTabStmt">ಸದಸ್ಯರ ಸ್ಟೇಟ್‌ಮೆಂಟ್</button>
+              <button type="button" id="rp-tab-audit" class="filter-pill" data-rp="audit" data-i18n="rpTabAudit">ಆಡಿಟ್ ಲಾಗ್ಸ್</button>
+            </div>
+
+            <div id="rp-filter-card" class="kt-card">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="rp-from-date" class="form-label-lg" data-i18n="rpFromDate">ದಿನಾಂಕದಿಂದ</label>
+                  <input type="text" id="rp-from-date" class="input-touch" placeholder="DD/MM/YYYY">
+                </div>
+                <div class="form-group">
+                  <label for="rp-to-date" class="form-label-lg" data-i18n="rpToDate">ದಿನಾಂಕದವರೆಗೆ</label>
+                  <input type="text" id="rp-to-date" class="input-touch" placeholder="DD/MM/YYYY">
+                </div>
+                <div class="form-group">
+                  <label for="rp-pay-mode" class="form-label-lg" data-i18n="rpPayMode">ಪಾವತಿ ವಿಧಾನ</label>
+                  <select id="rp-pay-mode" class="input-touch">
+                    <option value="ALL" data-i18n="allLabel">ಎಲ್ಲಾ</option>
+                    <option value="CASH" data-i18n="modeCash">ನಗದು (CASH)</option>
+                    <option value="UPI" data-i18n="modeUpi">UPI</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="rp-agent-filter" class="form-label-lg" data-i18n="rpAgent">ಏಜೆಂಟ್</label>
+                  <select id="rp-agent-filter" class="input-touch"></select>
+                </div>
+                <div class="form-group">
+                  <label for="rp-village-filter" class="form-label-lg" data-i18n="rpVillage">ಗ್ರಾಮ</label>
+                  <select id="rp-village-filter" class="input-touch"></select>
+                </div>
+                <div class="form-group">
+                  <label for="rp-search" class="form-label-lg" data-i18n="btnSearch">ಹುಡುಕಿ</label>
+                  <input type="search" id="rp-search" class="input-touch" data-i18n-ph="phSearch" placeholder="Receipt / Member / Ref...">
+                </div>
+              </div>
+              <div class="flex-between">
+                <div class="flex-wrap">
+                  <button type="button" id="rp-preset-today" class="btn-outline-kt btn-sm-kt" data-i18n="rpPresetToday">ಇಂದು</button>
+                  <button type="button" id="rp-preset-month" class="btn-outline-kt btn-sm-kt" data-i18n="rpPresetMonth">ಈ ತಿಂಗಳು</button>
+                  <button type="button" id="rp-preset-all" class="btn-outline-kt btn-sm-kt" data-i18n="rpPresetAll">ಎಲ್ಲಾ</button>
+                  <button type="button" id="rp-btn-apply" class="btn-kt-primary btn-sm-kt" data-i18n="btnApplyFilter">ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ</button>
+                  <button type="button" id="rp-btn-reset" class="btn-outline-kt btn-sm-kt" data-i18n="btnReset">ಮರುಹೊಂದಿಸಿ</button>
+                </div>
+                <div class="flex-wrap">
+                  <button type="button" id="rp-btn-print-a4" class="btn-thermal btn-sm-kt" data-i18n="btnPrintA4">A4 ಪ್ರಿಂಟ್</button>
+                  <button type="button" id="rp-btn-print-a5" class="btn-outline-kt btn-sm-kt" data-i18n="btnPrintA5">A5 ಪ್ರಿಂಟ್</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="rp-kpi-bar" class="kpi-grid">
+              <div class="kpi-box blue-kpi">
+                <div class="kpi-label" data-i18n="rpKpiTotal">ಒಟ್ಟು ಸಂಗ್ರಹಣೆ</div>
+                <div id="rp-kpi-total" class="kpi-val text-primary">₹0</div>
+                <div id="rp-kpi-receipts" class="kpi-sub">0 receipts</div>
+              </div>
+              <div class="kpi-box green-kpi">
+                <div class="kpi-label" data-i18n="rpKpiCash">ನಗದು (CASH)</div>
+                <div id="rp-kpi-cash" class="kpi-val text-success">₹0</div>
+              </div>
+              <div class="kpi-box purple-kpi">
+                <div class="kpi-label" data-i18n="rpKpiUpi">UPI</div>
+                <div id="rp-kpi-upi" class="kpi-val">₹0</div>
+              </div>
+              <div class="kpi-box amber-kpi">
+                <div class="kpi-label" data-i18n="rpKpiRemitted">ಜಮಾ ಆದ ನಗದು</div>
+                <div id="rp-kpi-remitted" class="kpi-val text-amber">₹0</div>
+                <div class="kpi-sub"><span data-i18n="rpKpiPending">ಲೈವ್ ಬಾಕಿ ನಗದು</span>: <strong id="rp-kpi-pending">₹0</strong></div>
+              </div>
+            </div>
+
+            <div id="rp-panel-coll" class="kt-card">
+              <div id="rp-truncated-note" class="kt-alert kt-alert-warning d-none" data-i18n="rpTruncatedNote">ಮೊದಲ 500 ರಶೀದಿಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.</div>
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="lblDate">ದಿನಾಂಕ</th>
+                      <th data-i18n="rpColReceipt">ರಶೀದಿ ಸಂ.</th>
+                      <th data-i18n="rpColMember">ಸದಸ್ಯರು</th>
+                      <th data-i18n="rpColAgent">ಏಜೆಂಟ್</th>
+                      <th data-i18n="rpColMode">ವಿಧಾನ</th>
+                      <th data-i18n="rpColUpiRef">UPI Ref</th>
+                      <th class="text-right" data-i18n="rpColAmount">ಮೊತ್ತ</th>
+                      <th class="text-right" data-i18n="rpColBalance">ಹೊಸ ಬ್ಯಾಲೆನ್ಸ್</th>
+                      <th data-i18n="lblActions">ಕ್ರಿಯೆಗಳು</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-coll-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="rp-panel-daily" class="kt-card d-none">
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="lblDate">ದಿನಾಂಕ</th>
+                      <th class="text-right" data-i18n="rpColCount">ಸಂಖ್ಯೆ</th>
+                      <th class="text-right" data-i18n="rpColCash">ನಗದು</th>
+                      <th class="text-right" data-i18n="rpColUpi">UPI</th>
+                      <th class="text-right" data-i18n="rpColTotal">ಒಟ್ಟು</th>
+                      <th class="text-right" data-i18n="rpColRemit">ಜಮಾ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-daily-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="rp-panel-agent" class="kt-card d-none">
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="rpColAgent">ಏಜೆಂಟ್</th>
+                      <th data-i18n="lblVillage">ಗ್ರಾಮ</th>
+                      <th class="text-right" data-i18n="rpColCash">ನಗದು</th>
+                      <th class="text-right" data-i18n="rpColUpi">UPI</th>
+                      <th class="text-right" data-i18n="rpColTotal">ಒಟ್ಟು</th>
+                      <th class="text-right" data-i18n="rpColRemit">ಜಮಾ</th>
+                      <th class="text-right" data-i18n="rpColPending">ಬಾಕಿ ನಗದು</th>
+                      <th class="text-right" data-i18n="rpColLimit">ಉಳಿದ ಮಿತಿ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-agent-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="rp-panel-remit" class="kt-card d-none">
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="lblDate">ದಿನಾಂಕ</th>
+                      <th data-i18n="rpColRemitId">ವೋಚರ್ ID</th>
+                      <th data-i18n="rpColAgent">ಏಜೆಂಟ್</th>
+                      <th class="text-right" data-i18n="rpColAmount">ಮೊತ್ತ</th>
+                      <th>Ref / Remarks</th>
+                      <th data-i18n="rpColVerifiedBy">ಪರಿಶೀಲಿಸಿದವರು</th>
+                      <th data-i18n="lblActions">ಕ್ರಿಯೆಗಳು</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-remit-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="rp-panel-stmt" class="stack-col d-none">
+              <div class="kt-card">
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="rp-stmt-member" class="form-label-lg" data-i18n="rpStmtSelectMember">ಸದಸ್ಯರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ</label>
+                    <select id="rp-stmt-member" class="input-touch"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="rp-stmt-from" class="form-label-lg" data-i18n="rpFromDate">ದಿನಾಂಕದಿಂದ</label>
+                    <input type="text" id="rp-stmt-from" class="input-touch" placeholder="DD/MM/YYYY">
+                  </div>
+                  <div class="form-group">
+                    <label for="rp-stmt-to" class="form-label-lg" data-i18n="rpToDate">ದಿನಾಂಕದವರೆಗೆ</label>
+                    <input type="text" id="rp-stmt-to" class="input-touch" placeholder="DD/MM/YYYY">
+                  </div>
+                </div>
+                <button type="button" id="rp-btn-load-stmt" class="btn-kt-primary btn-auto" data-i18n="rpBtnLoadStmt">ಸ್ಟೇಟ್‌ಮೆಂಟ್ ತೋರಿಸಿ</button>
+              </div>
+
+              <div id="rp-stmt-result" class="kt-card d-none">
+                <div id="rp-stmt-header" class="mb-2"></div>
+                <div id="rp-stmt-kpi" class="kpi-grid mb-2"></div>
+                <div id="rp-stmt-email-note" class="kt-alert kt-alert-warning d-none"></div>
+                <div class="flex-between mb-2">
+                  <div class="flex-wrap">
+                    <button type="button" id="rp-btn-stmt-print-a4" class="btn-thermal btn-sm-kt" data-i18n="btnPrintA4">A4 ಪ್ರಿಂಟ್</button>
+                    <button type="button" id="rp-btn-stmt-print-a5" class="btn-outline-kt btn-sm-kt" data-i18n="btnPrintA5">A5 ಪ್ರಿಂಟ್</button>
+                    <button type="button" id="rp-btn-stmt-wa" class="btn-whatsapp btn-sm-kt" data-i18n="btnShareWa">WhatsApp</button>
+                    <button type="button" id="rp-btn-stmt-sms" class="btn-sms btn-sm-kt" data-i18n="btnShareSms">SMS</button>
+                    <button type="button" id="rp-btn-stmt-email" class="btn-email btn-sm-kt" data-i18n="rpBtnSendEmail">Email ಕಳುಹಿಸಿ</button>
+                  </div>
+                  <span id="rp-stmt-quota" class="role-badge">Email Quota: -</span>
+                </div>
+                <div class="table-wrap mb-2">
+                  <table class="kt-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="lblDate">ದಿನಾಂಕ</th>
+                        <th data-i18n="rpColReceipt">ರಶೀದಿ ಸಂ.</th>
+                        <th data-i18n="rpColAgent">ಏಜೆಂಟ್</th>
+                        <th data-i18n="rpColMode">ವಿಧಾನ</th>
+                        <th class="text-right" data-i18n="rpColAmount">ಮೊತ್ತ</th>
+                        <th class="text-right" data-i18n="rpColBalance">ಹೊಸ ಬ್ಯಾಲೆನ್ಸ್</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rp-stmt-tbody"></tbody>
+                  </table>
+                </div>
+                <h4 class="section-title" data-i18n="rpStmtLoans">ಸದಸ್ಯರ ಸಾಲದ ವಿವರಗಳು</h4>
+                <div id="rp-stmt-loans-wrap"></div>
+              </div>
+            </div>
+
+            <div id="rp-panel-audit" class="kt-card d-none">
+              <div class="grid-3 mb-2">
+                <div class="form-group">
+                  <label for="rp-audit-action" class="form-label-lg" data-i18n="rpAuditAction">ಕ್ರಿಯೆಯ ಪ್ರಕಾರ</label>
+                  <select id="rp-audit-action" class="input-touch"></select>
+                </div>
+                <div class="form-group">
+                  <label for="rp-audit-search" class="form-label-lg" data-i18n="btnSearch">ಹುಡುಕಿ</label>
+                  <input type="search" id="rp-audit-search" class="input-touch" data-i18n-ph="phSearch" placeholder="Staff / ID / Details...">
+                </div>
+                <div class="form-group" style="display:flex;align-items:flex-end;">
+                  <button type="button" id="rp-btn-load-audit" class="btn-kt-primary" data-i18n="btnApplyFilter">ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ</button>
+                </div>
+              </div>
+              <p class="form-hint mb-2" data-i18n="rpAuditNote">ಗರಿಷ್ಠ ಇತ್ತೀಚಿನ 150 ಆಡಿಟ್ ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ.</p>
+              <div class="table-wrap">
+                <table class="kt-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="lblDate">ದಿನಾಂಕ</th>
+                      <th data-i18n="lblTime">ಸಮಯ</th>
+                      <th>Staff</th>
+                      <th data-i18n="lblRole">ಹುದ್ದೆ</th>
+                      <th data-i18n="rpColAction">ಕ್ರಿಯೆ</th>
+                      <th data-i18n="rpColEntity">ವಿವರ ID</th>
+                      <th data-i18n="rpColDetails">ಸಂಪೂರ್ಣ ವಿವರ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-audit-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SECTION 7.6: BANKING SHELL, SETTINGS, MOBILE NAV & MODALS
+               ================================================================= -->
+
+          <!-- TAB 8: CORE BANKING WORKSPACE (Populated by App_Banking.html) -->
+          <section id="tab-banking" class="stack-col d-none"></section>
+
+          <!-- TAB 9: BANK SETTINGS -->
+          <section id="tab-settings" class="stack-col d-none">
+            <div class="page-title-bar">
+              <div>
+                <h2 class="page-title" data-i18n="settingsTitle">ಬ್ಯಾಂಕ್ ಸೆಟ್ಟಿಂಗ್ಸ್</h2>
+                <p class="page-subtitle" data-i18n="settingsSub">ರಶೀದಿ, UPI, ಥೀಮ್, ಬ್ರ್ಯಾಂಚ್ ಲಿಮಿಟ್ &amp; Certificate ಸೆಟ್ಟಿಂಗ್ಸ್.</p>
+              </div>
+              <button type="button" id="set-btn-refresh" class="icon-refresh-btn" title="Refresh">↻</button>
+            </div>
+
+            <div id="set-alert" class="kt-alert kt-alert-danger d-none" role="alert"></div>
+            <div id="set-readonly-note" class="kt-alert kt-alert-warning d-none" data-i18n="settingsReadOnly">ಬ್ಯಾಂಕ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಬದಲಾಯಿಸುವ ಅಧಿಕಾರ Super Admin ಮತ್ತು Director ಗೆ ಮಾತ್ರ ಇದೆ.</div>
+
+            <div class="kt-card">
+              <form id="set-form" autocomplete="off">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="set-bank-name" class="form-label-lg" data-i18n="lblBankName">ಬ್ಯಾಂಕ್ / ಸೊಸೈಟಿ ಹೆಸರು</label>
+                    <input type="text" id="set-bank-name" class="input-touch" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="set-bank-code" class="form-label-lg" data-i18n="lblBankCode">ಬ್ಯಾಂಕ್ ಕೋಡ್ (ID Prefix)</label>
+                    <input type="text" id="set-bank-code" class="input-touch" maxlength="10" required>
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="set-upi-id" class="form-label-lg" data-i18n="lblUpiId">ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ UPI ID</label>
+                    <input type="text" id="set-upi-id" class="input-touch" placeholder="bank@upi">
+                  </div>
+                  <div class="form-group">
+                    <label for="set-default-rate" class="form-label-lg" data-i18n="lblDefaultInterest">ಡಿಫಾಲ್ಟ್ ಸಾಲದ ಬಡ್ಡಿ ದರ (%)</label>
+                    <input type="number" id="set-default-rate" class="input-touch" min="0" max="40" step="0.25" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="set-ui-theme" class="form-label-lg">UI Color Theme</label>
+                    <select id="set-ui-theme" class="input-touch">
+                      <option value="VIBRANT">🌈 Vibrant Colorful (Modern)</option>
+                      <option value="BLUE">💙 Royal Blue</option>
+                      <option value="GREEN">💚 Emerald Green</option>
+                      <option value="NAVY">🖤 Classic Navy</option>
+                      <option value="TEAL">🩵 Ocean Teal</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="set-count-upi" class="form-label-lg" data-i18n="lblCountUpiLimit">UPI ಸಂಗ್ರಹಣೆಯನ್ನು ಏಜೆಂಟ್ ಠೇವಣಿ ಮಿತಿಯಲ್ಲಿ ಲೆಕ್ಕಹಾಕಬೇಕೆ?</label>
+                    <select id="set-count-upi" class="input-touch">
+                      <option value="YES" data-i18n="countUpiYes">ಹೌದು — CASH + UPI ಎರಡೂ ಮಿತಿಗೆ ಸೇರುತ್ತವೆ</option>
+                      <option value="NO" data-i18n="countUpiNo">ಇಲ್ಲ — ಕೇವಲ CASH ಮಾತ್ರ ಮಿತಿಗೆ ಸೇರುತ್ತದೆ</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="set-branch-cash-limit" class="form-label-lg">Branch Cash Limit (₹)</label>
+                    <input type="number" id="set-branch-cash-limit" class="input-touch" min="0" step="1000" value="50000">
+                  </div>
+                </div>
+                <div class="kt-alert kt-alert-info" data-i18n="driveFolderNote">ಪ್ರತಿ ಬ್ಯಾಂಕಿನ ಫೋಟೋಗಳು, KYC, Logo &amp; Shared Share/FD Certificate Background ಪ್ರತ್ಯೇಕ Google Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಯುತ್ತವೆ.</div>
+                <button type="submit" id="set-btn-save" class="btn-kt-success btn-auto" data-i18n="btnSaveSettings">ಸೆಟ್ಟಿಂಗ್ಸ್ ಉಳಿಸಿ</button>
+              </form>
+            </div>
+          </section>
+
+        </div><!-- /.content-pad -->
+        <p class="footer-note py-2" data-i18n="appFooter">ಕಾಯಕನಾಥ ಟ್ರಸ್ಟ್ | ಸುರಕ್ಷಿತ ಸಹಕಾರಿ ಬ್ಯಾಂಕಿಂಗ್</p>
+      </main>
+    </div><!-- /.workspace-layout -->
+
+    <!-- MOBILE FLOATING + COLLECT BUTTON -->
+    <button type="button" id="fab-collect" class="fab-collect no-print" title="Quick Pigmy Collection" data-i18n="fabCollect">+ Collect</button>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
+      <button type="button" class="mbn-btn active" data-bnav="home">
+        <span class="mbn-ico">🏠</span><span data-i18n="bnavHome">Home</span>
+      </button>
+      <button type="button" class="mbn-btn" data-bnav="pigmy">
+        <span class="mbn-ico">💰</span><span data-i18n="bnavPigmy">Pigmy</span>
+      </button>
+      <button type="button" class="mbn-btn" data-bnav="members">
+        <span class="mbn-ico">👥</span><span data-i18n="bnavMembers">Members</span>
+      </button>
+      <button type="button" class="mbn-btn" data-bnav="loans">
+        <span class="mbn-ico">📄</span><span data-i18n="bnavLoans">Loans</span>
+      </button>
+      <button type="button" class="mbn-btn" data-bnav="more">
+        <span class="mbn-ico">☰</span><span data-i18n="bnavMore">More</span>
+      </button>
+    </nav>
+  </div><!-- /#view-app -->
+
+  <!-- MODAL: NEW SOCIETY / CO-OP BANK SELF-REGISTRATION -->
+  <div id="modal-bank-reg" class="kt-modal-backdrop no-print d-none" role="dialog" aria-modal="true">
+    <div class="kt-modal-dialog" style="max-width:540px;">
+      <div class="flex-between mb-2">
+        <h3 class="section-title mb-0" data-i18n="mrTitle">ಹೊಸ Society / Co-Op Bank ನೋಂದಣಿ</h3>
+        <button type="button" id="mr-btn-close" class="btn-outline-kt btn-sm-kt" data-i18n="btnClose">ಮುಚ್ಚಿ</button>
+      </div>
+      <div id="mr-alert" class="kt-alert kt-alert-danger d-none"></div>
+      <form id="form-bank-reg" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label-lg" for="mr-bank-name">Society / Bank ಹೆಸರು *</label>
+          <input type="text" id="mr-bank-name" class="input-touch" required placeholder="Sri Vigneshwara Finance">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label-lg" for="mr-district" data-i18n="lblDistrict">ಜಿಲ್ಲೆ *</label>
+            <input type="text" id="mr-district" class="input-touch" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label-lg" for="mr-taluk" data-i18n="lblTaluk">ತಾಲೂಕು *</label>
+            <input type="text" id="mr-taluk" class="input-touch" required>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label-lg" for="mr-contact">ಸಂಪರ್ಕ ವ್ಯಕ್ತಿ *</label>
+            <input type="text" id="mr-contact" class="input-touch" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label-lg" for="mr-mobile" data-i18n="lblMobile">ಮೊಬೈಲ್ (10 ಅಂಕಿ) *</label>
+            <input type="tel" id="mr-mobile" class="input-touch" maxlength="10" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label-lg" for="mr-email" data-i18n="stLblEmail">ಇಮೇಲ್ ID</label>
+          <input type="email" id="mr-email" class="input-touch" placeholder="admin@society.com">
+        </div>
+        <button type="submit" id="mr-btn-submit" class="btn-kt-success">ಅರ್ಜಿ ಸಲ್ಲಿಸಿ (Submit Request)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOAN APPROVE / REJECT -->
+  <div id="modal-loan-action" class="kt-modal-backdrop no-print d-none" role="dialog" aria-modal="true">
+    <div class="kt-modal-dialog">
+      <div class="flex-between mb-2">
+        <h3 id="ml-title" class="section-title mb-0" data-i18n="lnModalTitle">ಸಾಲ ಅನುಮೋದನೆ / ತಿರಸ್ಕರಣೆ</h3>
+        <button type="button" id="ml-btn-close" class="btn-outline-kt btn-sm-kt" data-i18n="btnClose">ಮುಚ್ಚಿ</button>
+      </div>
+      <div id="ml-summary" class="preview-box mb-2"></div>
+      <div id="ml-alert" class="kt-alert kt-alert-danger d-none"></div>
+
+      <div id="ml-approve-fields" class="grid-3">
+        <div class="form-group">
+          <label for="ml-approved-amt" class="form-label-lg" data-i18n="lnLblApprovedAmt">ಅನುಮೋದಿತ ಮೊತ್ತ (ರೂ.)</label>
+          <input type="number" id="ml-approved-amt" class="input-touch" min="1" step="100">
+        </div>
+        <div class="form-group">
+          <label for="ml-rate" class="form-label-lg" data-i18n="lnLblRate">ಬಡ್ಡಿ ದರ (%)</label>
+          <input type="number" id="ml-rate" class="input-touch" min="0" max="40" step="0.25">
+        </div>
+        <div class="form-group">
+          <label for="ml-tenure" class="form-label-lg" data-i18n="lnLblTenure">ಅವಧಿ (ತಿಂಗಳು)</label>
+          <input type="number" id="ml-tenure" class="input-touch" min="1" max="120" step="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ml-reject-reason" class="form-label-lg" data-i18n="lnLblRejectReason">ತಿರಸ್ಕರಣೆಯ ಕಾರಣ</label>
+        <textarea id="ml-reject-reason" class="input-touch" data-i18n-ph="lnPhRejectReason" placeholder="ಕನಿಷ್ಠ 5 ಅಕ್ಷರಗಳಲ್ಲಿ ಕಾರಣ ಬರೆಯಿರಿ..."></textarea>
+      </div>
+
+      <div class="flex-wrap">
+        <button type="button" id="ml-btn-approve" class="btn-kt-success btn-auto" data-i18n="lnBtnApprove">ಅನುಮೋದಿಸಿ &amp; ಮುಂದಿನ ಹಂತಕ್ಕೆ</button>
+        <button type="button" id="ml-btn-reject" class="btn-kt-danger btn-auto" data-i18n="lnBtnReject">ತಿರಸ್ಕರಿಸಿ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REPRINT / SANCTION SHEET PREVIEW -->
+  <div id="modal-print-preview" class="kt-modal-backdrop no-print d-none" role="dialog" aria-modal="true">
+    <div class="kt-modal-dialog" style="max-width:860px;">
+      <div class="flex-between mb-2">
+        <h3 id="mp-title" class="section-title mb-0">Print Preview</h3>
+        <button type="button" id="mp-btn-close" class="btn-outline-kt btn-sm-kt" data-i18n="btnClose">ಮುಚ್ಚಿ</button>
+      </div>
+      <div id="mp-body" class="mb-2"></div>
+      <div class="flex-wrap">
+        <button type="button" id="mp-btn-print-58" class="btn-thermal btn-sm-kt d-none" data-i18n="btnPrint58">58mm ಪ್ರಿಂಟ್</button>
+        <button type="button" id="mp-btn-print-a5" class="btn-outline-kt btn-sm-kt d-none" data-i18n="btnPrintA5">A5 ಪ್ರಿಂಟ್</button>
+        <button type="button" id="mp-btn-print-a4" class="btn-kt-primary btn-sm-kt d-none" data-i18n="btnPrintA4">A4 ಪ್ರಿಂಟ್</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED PRINT OUTPUT CONTAINER (58mm / A5 / A4) -->
+  <div id="print-area" class="print-only"></div>
+
+  <!-- CLIENT MODULES -->
+  <script src="kt-gas-shim.js"></script>
+  <script src="language.js"></script>
+  <script src="app-core.js"></script>
+  <script src="app-modules.js"></script>
+  <script src="app-banking.js"></script>
+</body>
+</html>
